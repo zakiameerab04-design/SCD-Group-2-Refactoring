@@ -12,47 +12,51 @@ class Parrot:
     LOAD_FACTOR = 9.0
     MAX_VOLTAGE_SPEED = 24.0
 
+    def __new__(cls, type_of_parrot, number_of_coconuts=0, voltage=0, nailed=False):
+        if cls is Parrot:
+            if type_of_parrot == ParrotType.EUROPEAN:
+                return super().__new__(EuropeanParrot)
+            if type_of_parrot == ParrotType.AFRICAN:
+                return super().__new__(AfricanParrot)
+            if type_of_parrot == ParrotType.NORWEGIAN_BLUE:
+                return super().__new__(NorwegianBlueParrot)
+            raise ValueError("should be unreachable")
+        return super().__new__(cls)
+
     def __init__(self, type_of_parrot, number_of_coconuts, voltage, nailed):
-        self._type = type_of_parrot
         self._number_of_coconuts = number_of_coconuts
         self._voltage = voltage
         self._nailed = nailed
 
     def speed(self):
-        if self._type == ParrotType.EUROPEAN:
-            return self._european_speed()
-        if self._type == ParrotType.AFRICAN:
-            return self._african_speed()
-        if self._type == ParrotType.NORWEGIAN_BLUE:
-            return self._norwegian_blue_speed()
-        raise ValueError("should be unreachable")
+        raise NotImplementedError
 
     def cry(self):
-        if self._type == ParrotType.EUROPEAN:
-            return self._european_cry()
-        if self._type == ParrotType.AFRICAN:
-            return self._african_cry()
-        if self._type == ParrotType.NORWEGIAN_BLUE:
-            return self._norwegian_blue_cry()
-        raise ValueError("should be unreachable")
-
-    def _european_speed(self):
-        return self.BASE_SPEED
-
-    def _african_speed(self):
-        return max(0, self.BASE_SPEED - self.LOAD_FACTOR * self._number_of_coconuts)
-
-    def _norwegian_blue_speed(self):
-        return 0 if self._nailed else self._compute_base_speed_for_voltage(self._voltage)
-
-    def _european_cry(self):
-        return "Sqoork!"
-
-    def _african_cry(self):
-        return "Sqaark!"
-
-    def _norwegian_blue_cry(self):
-        return "Bzzzzzz" if self._voltage > 0 else "..."
+        raise NotImplementedError
 
     def _compute_base_speed_for_voltage(self, voltage):
         return min([self.MAX_VOLTAGE_SPEED, voltage * self.BASE_SPEED])
+
+
+class EuropeanParrot(Parrot):
+    def speed(self):
+        return self.BASE_SPEED
+
+    def cry(self):
+        return "Sqoork!"
+
+
+class AfricanParrot(Parrot):
+    def speed(self):
+        return max(0, self.BASE_SPEED - self.LOAD_FACTOR * self._number_of_coconuts)
+
+    def cry(self):
+        return "Sqaark!"
+
+
+class NorwegianBlueParrot(Parrot):
+    def speed(self):
+        return 0 if self._nailed else self._compute_base_speed_for_voltage(self._voltage)
+
+    def cry(self):
+        return "Bzzzzzz" if self._voltage > 0 else "..."
