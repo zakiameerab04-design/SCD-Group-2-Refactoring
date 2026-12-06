@@ -1,48 +1,63 @@
-# Parrot Refactoring - Group 2
+# Baseline Analysis – Parrot Refactoring Kata
 
-## Project Description
+## 1. Project Overview
 
-This project focuses on refactoring legacy Python code using Object-Oriented Programming principles and polymorphism.
+The Parrot Refactoring Kata is a Python project designed to practice object-oriented refactoring. The main objective is to replace type codes with polymorphism while preserving the original program behavior.
 
-The objective is to improve the internal code structure while preserving the original external behavior.
+## 2. Identified Code Smells and Refactoring Techniques
 
-## Technologies Used
+### 1. Long Conditional Logic
+**Problem:** Different parrot types are handled through conditional statements.
 
-- Python
-- Git
-- GitHub
-- Visual Studio Code
-- Pytest (if used)
+**Technique:** Replace Conditional with Polymorphism.
 
-## Assignment Information
+### 2. Type Code
+**Problem:** Parrot behavior depends on a type value instead of separate classes.
 
-- University: Khwaja Fareed University of Engineering and Information Technology
-- Department: Institute of Computer and Software Engineering
-- Course: Software Configuration Management
-- Assignment: Assignment 2
-- Group Number: 2
+**Technique:** Replace Type Code with Subclasses.
 
-## Group Members
+### 3. Duplicate Code
+**Problem:** Similar calculations and behavior may be repeated for different parrot types.
 
-1. Name: zakia meerab  | Roll Number: SWEN241101066
-2. Name: Mehwish Ijaz | Roll Number: SWEN241101099
+**Technique:** Extract Method.
 
-## How to Run
+### 4. Low Cohesion
+**Problem:** A single class or method may handle several different parrot behaviors.
 
-1. Clone or download this repository.
-2. Open the Python folder.
-3. Install the required dependencies.
-4. Run the Python project.
+**Technique:** Extract Class and Move Method.
 
-## Testing
+### 5. Poor Naming
+**Problem:** Generic variable and method names can make the code difficult to understand.
 
-Run the project's existing tests to verify that the original behavior is preserved.
+**Technique:** Rename Method and Rename Variable.
 
-## Changelog
+## 3. Refactoring Objectives
 
-### Version 1.0.0
+- Improve code readability.
+- Reduce conditional complexity.
+- Apply object-oriented programming principles.
+- Use polymorphism for different parrot behaviors.
+- Preserve the original external behavior.
 
-- Improved code structure.
-- Applied refactoring techniques.
-- Improved object-oriented design.
-- Verified behavior using tests.
+## 4. Characterization Testing
+
+Characterization tests will be used to record the existing behavior before refactoring.
+
+The same tests will be executed after every refactoring to ensure that the program continues to produce the expected results.
+
+## 5. Planned Refactoring Steps
+
+1. Analyze the existing Python code.
+2. Identify conditional logic and code duplication.
+3. Create separate classes for different parrot types where appropriate.
+4. Move type-specific behavior into the relevant classes.
+5. Rename unclear methods and variables.
+6. Run tests after each change.
+
+## 6. Expected Result
+
+The final design will have a cleaner object-oriented structure, reduced conditional logic, improved maintainability, and the same external behavior as the original program.
+
+## 7. Conclusion
+
+This refactoring project will demonstrate how Fowler's refactoring techniques and polymorphism can improve legacy Python code without changing its expected behavior.
