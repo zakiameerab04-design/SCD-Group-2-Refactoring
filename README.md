@@ -1,21 +1,13 @@
-_Support this and all my katas via [Patreon](https://www.patreon.com/EmilyBache)_
+# SCD-Group-2-Refactoring (Parrot Refactoring Kata)
 
-Parrot Refactoring Kata
-=======================
+## Project Description
+This project refactors the legacy Python Parrot Refactoring Kata to eliminate code smells while preserving original behavior.
 
-Can you spot any code smells in this code? I'll give you a clue - a spot of Pol(l)ymorphism should improve matters!
+## Group Members
+- Zakia Meerab  (SWEN241101066)-
+- Name mehwish ijaz (SWEN241101099)
 
-Refactor this code, take small steps, run the tests often. See how small and beautiful and polymorphic you can make it.
 
-I made a [video explaining this kata](https://youtu.be/UxNEHKg_2eA), and videos with worked solutions:
-
-* [in C#](https://youtu.be/IvFX8Ivit1k)
-* [in Java](https://youtu.be/7IT6c8wwHs4)
-* [in Python](https://youtu.be/pO_5DQ3vDtc)
-
-There is also a Guided Learning Hour using this exercise: [Everyday Design Improvements in OO Code](https://youtu.be/NCEWAqEFPic)
-
-Acknowlegements
----------------
-
-This code is heavily inspired by one of the examples in Martin Fowler's book "Refactoring". It's a classic, and if it's not on your bookshelf already I suggest you treat yourself to a copy!
+## How to Run Tests
+1. Navigate to the `Python` directory: `cd Python`
+2. Run tests using: `pytest`
