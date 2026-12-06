@@ -8,6 +8,9 @@ class ParrotType(Enum):
 
 
 class Parrot:
+    BASE_SPEED = 12.0
+    LOAD_FACTOR = 9.0
+    MAX_VOLTAGE_SPEED = 24.0
 
     def __init__(self, type_of_parrot, number_of_coconuts, voltage, nailed):
         self._type = type_of_parrot
@@ -34,10 +37,10 @@ class Parrot:
         raise ValueError("should be unreachable")
 
     def _european_speed(self):
-        return self._base_speed()
+        return self.BASE_SPEED
 
     def _african_speed(self):
-        return max(0, self._base_speed() - self._load_factor() * self._number_of_coconuts)
+        return max(0, self.BASE_SPEED - self.LOAD_FACTOR * self._number_of_coconuts)
 
     def _norwegian_blue_speed(self):
         return 0 if self._nailed else self._compute_base_speed_for_voltage(self._voltage)
@@ -52,10 +55,4 @@ class Parrot:
         return "Bzzzzzz" if self._voltage > 0 else "..."
 
     def _compute_base_speed_for_voltage(self, voltage):
-        return min([24.0, voltage * self._base_speed()])
-
-    def _load_factor(self):
-        return 9.0
-
-    def _base_speed(self):
-        return 12.0
+        return min([self.MAX_VOLTAGE_SPEED, voltage * self.BASE_SPEED])
